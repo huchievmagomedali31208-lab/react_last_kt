@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { api, useLoad } from "../api";
+import { api } from "../features/authSlice";
+import { useLoad } from "../features/bookSlice";
 
-export default function Categories() {
+export default function Category() {
   const { data, setData, error } = useLoad("category");
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);

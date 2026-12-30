@@ -1,21 +1,16 @@
 import { useState } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
-import { api, canEdit, useLoad } from "../api";
-import { useSelector } from "react-redux";
+import { useNavigate, Link } from "react-router-dom";
+import { api } from "../features/authSlice";
+import { useLoad } from "../features/bookSlice";
 
-export default function Editor() {
-  const { id } = useParams();
-  const item = useLoad(id ? "book/" + id : "");
+export default function AddBook({ current = {} }) {
+  const id = current._id;
   const categories = useLoad("category");
-  const user = useSelector(state => state.user);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
   const navigate = useNavigate();
 
-  if (item.error || categories.error) return <p className="notice">{item.error || categories.error}</p>;
-  if ((id && !item.data) || !categories.data) return <p className="notice">Загрузка…</p>;
-  if (id && !canEdit(user, item.data)) return <p className="notice">Нет прав на изменение.</p>;
-  const current = item.data || {};
+  if (!categories.data) return <p className="notice">{categories.error || "Загрузка…"}</p>;
 
   async function save(event) {
     event.preventDefault();
@@ -35,7 +30,7 @@ export default function Editor() {
       const path = id ? "book/update/" + id : "book/create";
       const result = await api(path, id ? "PATCH" : "POST", form);
       if (clearCategory) await api(path, "PATCH", { category: null });
-      navigate("/item/" + result._id);
+      navigate("/book/" + result._id);
     } catch (err) {
       setError(err.message);
       setPending(false);
@@ -64,7 +59,7 @@ export default function Editor() {
       {error && <p role="alert">{error}</p>}
       <div className="actions">
         <button type="submit" disabled={pending} className="primary">Сохранить</button>
-        <Link to={id ? "/item/" + id : "/shop"}>Отмена</Link>
+        <Link to={id ? "/book/" + id : "/shop"}>Отмена</Link>
       </div>
     </form>
   );

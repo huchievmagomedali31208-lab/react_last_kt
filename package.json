@@ -1,5 +1,5 @@
 {
-  "name": "zatvor",
+  "name": "site_iba",
   "version": "0.1.0",
   "private": true,
   "dependencies": {
@@ -10,7 +10,6 @@
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^13.5.0",
-    "concurrently": "10.1.0",
     "lucide-react": "1.97.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -20,12 +19,10 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "postinstall": "npm --prefix server ci --no-audit --no-fund",
-    "start": "concurrently -k -n API,React \"npm run server\" \"npm run client\"",
-    "server": "node --env-file=.env start-api.mjs",
-    "client": "react-scripts start",
+    "start": "react-scripts start",
     "build": "react-scripts build",
-    "test": "react-scripts test"
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
   },
   "eslintConfig": {
     "extends": [
@@ -44,8 +41,5 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  },
-  "engines": {
-    "node": ">=22.12.0"
   }
 }

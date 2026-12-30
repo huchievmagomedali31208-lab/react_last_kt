@@ -1,20 +1,21 @@
-import { useEffect, useState } from "react";
-import { store, setUser } from "./store/store";
+import { createSlice } from "@reduxjs/toolkit";
+import { API_URL } from "../utils/bookImage";
 
-const server = process.env.REACT_APP_API;
+const authSlice = createSlice({
+  name: "auth",
+  initialState: { user: null },
+  reducers: {
+    setUser(state, action) {
+      state.user = action.payload;
+    }
+  }
+});
 
-export function photo(item) {
-  if (!item.image) return "/mark.svg";
-  if (item.image.startsWith("/uploads/")) return server + item.image;
-  return item.image;
-}
-
-export function price(value) {
-  return value.toLocaleString("ru-RU") + " ₽";
-}
+export const { setUser } = authSlice.actions;
+export default authSlice.reducer;
 
 export function canEdit(user, item) {
-  return user && (user.role === "admin" || user.id === item.user?._id);
+  return user && item.user && (user.role === "admin" || user.id === item.user?._id);
 }
 
 export async function api(path, method = "GET", body) {
@@ -28,14 +29,13 @@ export async function api(path, method = "GET", body) {
 
   let response;
   try {
-    response = await fetch(server + "/api/" + path, { method, headers, body });
+    response = await fetch(API_URL + "/api/" + path, { method, headers, body });
   } catch {
     throw new Error("Нет связи с сервером. Проверьте подключение и повторите попытку.");
   }
 
   if (response.status === 401) {
     localStorage.removeItem("token");
-    store.dispatch(setUser(null));
     throw new Error("Войдите в аккаунт ещё раз.");
   }
   if (response.status === 404) throw new Error("Эта позиция больше не доступна.");
@@ -43,20 +43,4 @@ export async function api(path, method = "GET", body) {
   const data = await response.json();
   if (!response.ok) throw new Error(data.message);
   return data;
-}
-
-export function useLoad(path) {
-  const [data, setData] = useState(null);
-  const [error, setError] = useState("");
-  useEffect(() => {
-    if (!path) return;
-    let active = true;
-    setError("");
-    setData(null);
-    api(path)
-      .then(result => { if (active) setData(result); })
-      .catch(err => { if (active) setError(err.message); });
-    return () => { active = false; };
-  }, [path]);
-  return { data, error, setData };
 }

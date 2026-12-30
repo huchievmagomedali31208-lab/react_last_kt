@@ -1,19 +1,22 @@
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/roboto-condensed";
+import "./App.css";
 import { useEffect, useState } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { setUser } from "./store/store";
-import { api } from "./api";
+import { setUser, api } from "./features/authSlice";
 import Header from "./components/Header";
 import Home from "./pages/Home";
-import Catalog from "./pages/Catalog";
-import Kit from "./pages/Kit";
-import Item from "./pages/Item";
-import Auth from "./pages/Auth";
-import Editor from "./pages/Editor";
-import Categories from "./pages/Categories";
+import Shop, { Kit } from "./pages/Shop";
+import Book from "./pages/Book";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import AddBook from "./pages/AddBook";
+import EditBook from "./pages/EditBook";
+import Category from "./pages/Category";
 
 function Private({ children }) {
-  const user = useSelector(state => state.user);
+  const user = useSelector(state => state.auth.user);
   return user ? children : <Navigate to="/login" replace />;
 }
 
@@ -41,14 +44,14 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/shop" element={<Catalog />} />
+          <Route path="/shop" element={<Shop />} />
           <Route path="/kit" element={<Kit />} />
-          <Route path="/item/:id" element={<Item />} />
-          <Route path="/login" element={<Auth />} />
-          <Route path="/register" element={<Auth register />} />
-          <Route path="/category" element={<Private><Categories /></Private>} />
-          <Route path="/add" element={<Private><Editor /></Private>} />
-          <Route path="/edit/:id" element={<Private><Editor /></Private>} />
+          <Route path="/book/:id" element={<Book />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/category" element={<Private><Category /></Private>} />
+          <Route path="/add" element={<Private><AddBook /></Private>} />
+          <Route path="/edit/:id" element={<Private><EditBook /></Private>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

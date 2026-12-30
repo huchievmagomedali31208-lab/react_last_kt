@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { setUser } from "../store/store";
-import { api } from "../api";
+import { setUser, api } from "../features/authSlice";
 
-export default function Auth({ register }) {
+export default function Login({ register, children }) {
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
   const dispatch = useDispatch();
@@ -34,12 +33,7 @@ export default function Auth({ register }) {
   return (
     <form className="panel" onSubmit={submit}>
       <h1>{register ? "Регистрация" : "Вход"}</h1>
-      {register && (
-        <div className="pair">
-          <label>Имя<input name="firstName" autoComplete="given-name" required /></label>
-          <label>Фамилия<input name="lastName" autoComplete="family-name" required /></label>
-        </div>
-      )}
+      {children}
       <label>Почта<input name="email" type="email" autoComplete="email" required /></label>
       <label>Пароль
         <input name="password" type="password" minLength={register ? 6 : 1}

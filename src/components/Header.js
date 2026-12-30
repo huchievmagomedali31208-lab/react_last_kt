@@ -1,11 +1,12 @@
+import logo from "../images/logo.svg";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { BriefcaseBusiness, LogOut, UserRound } from "lucide-react";
-import { setUser } from "../store/store";
+import { setUser } from "../features/authSlice";
 
 export default function Header() {
-  const count = useSelector(state => state.saved.length);
-  const user = useSelector(state => state.user);
+  const count = useSelector(state => state.books.saved.length);
+  const user = useSelector(state => state.auth.user);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -18,7 +19,7 @@ export default function Header() {
   return (
     <header>
       <div className="container bar">
-        <Link to="/" className="wordmark"><img src="/mark.svg" alt="" />ЗАТВОР</Link>
+        <Link to="/" className="wordmark"><img src={logo} alt="" />ЗАТВОР</Link>
         <nav>
           <Link to="/shop">Каталог</Link>
           {user && <Link to="/add">Добавить технику</Link>}

@@ -1,17 +1,16 @@
-import Search from "../components/Search";
-import Catalog from "./Catalog";
-
+import Shop, { Search } from "./Shop";
+import banner from "../images/hero.webp";
 export default function Home() {
   return (
     <>
       <section className="banner">
         <div className="container">
-          <img src="/photos/hero.webp" alt="" />
+          <img src={banner} alt="" />
           <h1>Прокат фототехники</h1>
           <Search />
         </div>
       </section>
-      <Catalog home />
+      <Shop home />
     </>
   );
 }
