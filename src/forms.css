@@ -1,0 +1,37 @@
+.panel {
+  display: grid;
+  gap: 20px;
+  max-width: 430px;
+  width: 90%;
+  margin: clamp(32px, 7vw, 94px) auto;
+}
+.panel.editor { max-width: 580px; margin-top: 40px; }
+.panel h1 { font-size: clamp(29px, 5vw, 40px); margin-bottom: 6px; }
+.panel label { display: grid; gap: 7px; font-size: 14px; font-weight: 650; min-width: 0; }
+.panel input, .panel textarea, .panel select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 450;
+  color: inherit;
+  background: #fff;
+  border-radius: var(--radius);
+}
+.panel textarea { resize: vertical; }
+.panel input[type=file] { font-size: 14px; }
+.panel input::file-selector-button { cursor: pointer; margin-right: 10px; }
+.panel p { font-size: 15px; margin: 0; }
+.panel ul { margin: 0; padding: 0; list-style: none; }
+.panel li { border-bottom: 1px solid var(--border); padding-block: 8px; overflow-wrap: anywhere; }
+.panel a, .manage a { text-decoration: underline; text-underline-offset: 4px; }
+.pair { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+.manage { margin-top: 28px; }
+.manage button, [role=alert] { color: #aa3227; }
+button:disabled { opacity: .6; cursor: default; }
+.notice { padding: 6vw; text-align: center; }
+@media (max-width: 440px) {
+  .panel:not(.editor) .pair { grid-template-columns: 1fr; }
+}
