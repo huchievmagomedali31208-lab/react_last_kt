@@ -1,0 +1,73 @@
+.hero, .carousel { position: relative; }
+.hero { background: black; aspect-ratio: 1398/328; overflow: hidden; }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero a > div { color: white; position: absolute; inset: 0; background: linear-gradient(90deg, #000e, transparent); display: flex; flex-direction: column; justify-content: center; padding-left: 8%; gap: 1vw; }
+.hero h2 { font-size: clamp(16px, 3vw, 44px); }
+.hero span { font-size: clamp(11px, 1.4vw, 18px); }
+.prev, .next { position: absolute; top: 49%; transform: translateY(-50%); height: 48px; width: 36px; border-radius: 0 24px 24px 0; background: #25293180; color: white; display: grid; place-items: center; z-index: 2; }
+.carousel > button { top: 31%; }
+.next { right: 0; border-radius: 24px 0 0 24px; }
+.prev:hover, .next:hover { background: #252931cc; }
+.heading { margin: 32px 0 12px; display: flex; align-items: center; justify-content: space-between; }
+.heading h1, .cover h2 { font-size: 22px; }
+.heading a { text-decoration: underline; color: var(--blue); font-size: 13px; }
+.row, .products { display: grid; grid-auto-flow: column; grid-auto-columns: calc(100% / 6); }
+.strip { background: var(--pale); color: #272560; display: flex; gap: 12px; padding: 14px; align-items: center; justify-content: center; font-size: 16px; }
+.strip b { padding-right: 12px; border-right: 2px solid; }
+.strip u { font-size: 13px; }
+.group { display: grid; grid-template-columns: calc(100% / 6) minmax(0, 1fr); margin-top: 30px; }
+.cover { display: grid; place-items: center; position: relative; overflow: hidden; background: black; color: white; min-height: 300px; }
+.cover img { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: .8; transition: transform .3s; }
+.cover:hover img { transform: scale(1.05); }
+.cover h2 { position: relative; font-weight: 700; }
+.cover u { position: absolute; bottom: 25px; font-size: 13px; }
+.products { grid-auto-columns: 20%; }
+.brands { display: flex; align-items: center; gap: 3%; padding: 44px 2%; }
+.brands img { width: 11.7%; height: 75px; object-fit: contain; }
+.tips { margin: 20px 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; text-align: center; }
+.tips img { width: 100%; object-fit: cover; aspect-ratio: 1.55; }
+.tips p { font-size: 12px; padding: 16px 8px 8px; }
+.tips small { color: var(--blue); }
+.tips a:hover { color: var(--blue); }
+@media (min-width: 1221px) { .products:has(> :last-child:nth-child(4)) { grid-auto-columns: 25%; } }
+@media (max-width: 1220px) {
+  .row { grid-auto-columns: 20%; }
+  .group { grid-template-columns: 20% minmax(0, 1fr); }
+  .products { grid-auto-columns: 25%; }
+  .row > :nth-child(n+6), .products > :nth-child(n+5) { display: none; }
+  .cover h2 { font-size: 19px; }
+}
+@media (max-width: 990px) {
+  .hero { margin-top: 15px; }
+  .row { grid-auto-columns: 25%; }
+  .group { grid-template-columns: 25% minmax(0, 1fr); }
+  .products { grid-auto-columns: calc(100% / 3); }
+  .row > :nth-child(n+5), .products > :nth-child(n+4) { display: none; }
+  .tips { grid-template-columns: repeat(3, 1fr); }
+  .prev, .next { width: 25px; height: 36px; }
+}
+@media (max-width: 760px) {
+  .row, .products { grid-auto-columns: calc(100% / 3); }
+  .row > :nth-child(n+4) { display: none; }
+  .group { grid-template-columns: 1fr; margin-top: 16px; }
+  .cover { min-height: 90px; padding-bottom: 20px; margin-bottom: 10px; }
+  .cover u { bottom: 12px; font-size: 11px; }
+  .cover img { width: 100%; height: 100%; }
+  .strip { font-size: 13px; flex-wrap: wrap; gap: 7px; }
+  .strip b { border: 0; padding: 0; }
+  .brands { flex-wrap: wrap; justify-content: center; gap: 24px; padding: 24px 0; }
+  .brands img { width: 19%; height: 42px; }
+  .heading { margin-top: 18px; }
+  .heading h1 { font-size: 19px; }
+}
+@media (max-width: 550px) {
+  .row, .products { grid-auto-columns: 50%; }
+  .row > :nth-child(n+3), .products > :nth-child(n+3) { display: none; }
+  .prev, .next { width: 19px; height: 30px; }
+  .carousel button.prev, .carousel button.next { top: 32%; }
+  .prev { left: -3%; }
+  .next { right: -3%; }
+  .hero button { width: 25px; }
+  .strip span { width: 100%; text-align: center; font-size: 12px; }
+  .tips { grid-template-columns: repeat(2, 1fr); }
+}

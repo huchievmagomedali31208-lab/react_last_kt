@@ -1,0 +1,41 @@
+.card, .list { position: relative; padding: 8px clamp(13px, 1.65vw, 25px) 15px; background: white; transition: box-shadow .2s; min-width: 0; }
+.card:hover, .card:focus-within, .list:hover { box-shadow: 0 5px 24px #17204418; z-index: 1; }
+.stock { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #008949; line-height: 20px; }
+.heart { width: 32px; height: 32px; display: grid; place-items: center; color: #838995; border: 1px solid #c1c6ce; background: white; border-radius: 50%; }
+.heart:hover, .heart[aria-pressed=true] { color: var(--blue); border-color: var(--blue); }
+.card .heart, .list .heart { position: absolute; top: 6px; right: 9px; }
+.item { display: block; }
+.item img { width: 100%; height: clamp(130px, 11vw, 158px); object-fit: contain; margin: 3px auto 8px; }
+.rating { display: flex; align-items: center; margin: 8px 0; }
+.rating span { color: var(--muted); font-size: 11px; margin-left: 9px; }
+.item h3 { font-weight: 400; font-size: 13px; line-height: 1.48; min-height: 4.44em; }
+.item:hover h3 { color: var(--blue); }
+.item p { color: #4a515e; margin-top: 12px; }
+.cost { min-height: 52px; display: flex; flex-direction: column; justify-content: flex-end; }
+.cost del { color: #666; font-size: 13px; }
+.cost strong { font-size: 18px; }
+.add, .added { color: var(--blue); display: inline-flex; gap: 8px; justify-content: center; align-items: center; font-weight: 600; font-size: 13px; border: 2px solid; padding: 8px 14px; border-radius: 30px; margin-top: 9px; }
+.add:hover, .added { color: white; border-color: var(--blue); background: var(--blue); }
+.list { border-top: 1px solid #d5dae4; padding-block: 18px; }
+.list .item { display: grid; grid-template-columns: 24% 1fr; gap: 20px; align-items: center; padding-right: 28px; }
+.list h3 { font-size: 16px; font-weight: 600; min-height: auto; }
+.list .cost { padding-top: 10px; }
+.list .add, .list .added { position: absolute; right: 20px; bottom: 20px; }
+@media (hover: hover) and (min-width: 991px) {
+  .card:not(:hover):not(:focus-within) .heart[aria-pressed=false], .card:not(:hover):not(:focus-within) .add { opacity: 0; }
+}
+@media (max-width: 760px) {
+  .card { padding-inline: 8px; }
+  .item img { height: 115px; max-width: 130px; }
+  .item h3 { font-size: 12px; }
+  .rating svg { width: 12px; }
+  .rating span { margin-left: 4px; font-size: 10px; }
+  .heart { width: 27px; height: 27px; }
+  .heart svg { width: 15px; }
+  .cost strong { font-size: 16px; }
+  .add, .added { font-size: 12px; padding: 7px 10px; }
+  .list { padding-inline: 8px; }
+  .list .item { grid-template-columns: 30% 1fr; gap: 10px; padding-right: 0; }
+  .list p { display: none; }
+  .list .add, .list .added { right: auto; position: static; margin-left: calc(30% + 10px); }
+}
